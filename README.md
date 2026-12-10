@@ -1,6 +1,6 @@
-# TR 321 Smart Classroom – Virtual Walkthrough
+# NIE Smart Classroom – Virtual Walkthrough
 
-A narrated, browser-based virtual tour of **TR 321**, a hybrid learning space. Visitors look around a real 360° photo of the room, open close-ups of each piece of classroom technology, view a 3D "dollhouse" model, and play short narrated scenarios showing how the room supports different ways of teaching.
+A narrated, browser-based virtual tour of the **NIE Smart Classroom**, a hybrid learning space. Visitors look around a real 360° photo of the room, open close-ups of each piece of classroom technology, view a 3D "dollhouse" model, and play short narrated scenarios showing how the room supports different ways of teaching.
 
 It is a fully static website: no server code, database or build step.
 
@@ -10,7 +10,7 @@ It is a fully static website: no server code, database or build step.
 
 | | |
 |---|---|
-| **Audience** | Faculty and staff planning lessons in TR 321, and anyone who wants to see the room before using it |
+| **Audience** | Faculty and staff planning lessons in the NIE Smart Classroom, and anyone who wants to see the room before using it |
 | **Format** | Single-page web app (HTML + JavaScript + three.js) |
 | **Length** | Guided tour of 13 chapters, about 4 minutes, narrated with captions |
 | **Works on** | Recent Chrome, Edge, Safari or Firefox, on desktop, tablet or phone |
@@ -63,7 +63,7 @@ Each scenario has a "Try it in your module" prompt, and lettered markers in the 
 ## Folder structure
 
 ```
-tr321walkthrough/
+nie-smart-classroom/
 ├── index.html              Entry page: all layout, styles, tour script and three.js scene
 ├── HOSTING.txt             Original hosting notes
 ├── README.md               This file
@@ -75,7 +75,7 @@ tr321walkthrough/
 ├── photos/                 Close-up photos of each feature (JPG)
 ├── pano/                   360° room photo as six cube faces (f, b, l, r, u, d) plus a front view
 ├── models/
-│   └── tr321_furniture.json   Furniture models (GLB, base64-encoded in JSON)
+│   └── nie_smart_classroom_furniture.json Furniture models (GLB, base64-encoded in JSON)
 └── people/                 3D people used in the scenarios
     ├── glb_people.js       Binds each person model to the page's posing skeleton
     ├── teacher.js          Tutor figure (rigged from a photo-scan)
@@ -93,7 +93,7 @@ All paths are relative, so the site works at a domain root or inside a sub-folde
 The page **will not work if you double-click `index.html`** (file://), because browsers block the 3D models and scripts from loading off the disk. Serve it instead:
 
 ```bash
-cd tr321walkthrough
+cd nie-smart-classroom
 python -m http.server 8000
 ```
 
@@ -118,7 +118,7 @@ Upload the contents of this folder to any static host: GitHub Pages, Netlify, an
 
 | To change… | Edit / replace |
 |---|---|
-| Narration | The matching MP3 in `audio/` (keep the same file name) |
+| Narration | The matching MP3 in `audio/` (keep the same file name). If the wording or length changes, also update that clip's caption times in `index.html` (`CUES`, `PEDA_CUES`, `SOC_CUES`) |
 | Feature photos | The matching JPG in `photos/` |
 | 360° view | The six cube faces in `pano/` (same names and square dimensions) |
 | Text, captions, chapter order, markers | `index.html` (tour and feature data are defined in the page script) |
@@ -138,6 +138,7 @@ After replacing a file, hard-refresh the browser (Ctrl/Cmd + Shift + R) to bypas
 
 ## Credits and references
 
+- **Narration:** voiced by Mei Lin, an AI-generated presenter voice (Qwen3-TTS voice clone), one sentence at a time, with each sentence checked against the script by Whisper
 - **Affordance framework:** Wang, Q. (2024). *Designing technology-mediated learning environments: Perspectives, processes, and applications.* Springer. <https://doi.org/10.1007/978-981-96-0680-1>
 - **3D people** (remodelled: posed, rigged, restyled and recoloured), all under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
   - "Rigged T-Pose Human Male w 50 Face Blendshapes" by Mike Alger (Sketchfab)
