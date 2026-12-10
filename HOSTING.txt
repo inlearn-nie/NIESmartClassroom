@@ -1,0 +1,14 @@
+TR 321 Walkthrough - static website
+
+Hosting
+- Upload the contents of this folder to any static web host (Netlify, an NTU web server, S3, nginx, Apache, etc.).
+  index.html is the entry page. All paths are relative, so it can live at the site root or in a sub-folder.
+- It must be served over http(s). Opening index.html by double-clicking (file://) will not work,
+  because the browser blocks the 3D models and scripts from loading off the disk.
+- Visitors need an internet connection: three.js is loaded from cdn.jsdelivr.net and the fonts from Google Fonts.
+- No server-side code, database or build step is needed.
+
+Quick local test (needs Python):
+    cd tr321walkthrough
+    python -m http.server 8000
+then open http://localhost:8000
